@@ -59,7 +59,27 @@ export function ProjectFlipCard({
               <div className="soft-project-visual">{frontArt}</div>
             ) : (
               <div className={`soft-project-illustration ${brand ? 'has-company-brand tone-' + tone : ''}`} aria-hidden="true">
-                {brand && <div className="soft-company-brand"><strong>{brand}</strong><span>{title}</span></div>}
+                {brand && <>
+                  <div className="soft-company-orbit" />
+                  <div className="soft-company-stage">
+                    <div className="soft-company-brand"><span className="soft-company-eyebrow">SELECTED WEBSITE / {index}</span><strong>{brand}</strong><span>{title}</span></div>
+                    <div className="soft-company-device" aria-hidden="true">
+                      <div className="soft-company-browser">
+                        <div className="soft-company-browser-top"><span className="soft-company-lights"><i/><i/><i/></span><span className="soft-company-address">{siteUrl ? new URL(siteUrl).hostname : 'company website'}</span></div>
+                        <div className="soft-company-browser-content">
+                          <div className="soft-company-browser-nav"><span/><span/><span/></div>
+                          <div className="soft-company-browser-title"/>
+                          <div className="soft-company-browser-line"/>
+                          <div className="soft-company-browser-line is-short"/>
+                          <div className="soft-company-browser-cta"/>
+                          <div className="soft-company-browser-tiles"><span/><span/><span/></div>
+                        </div>
+                      </div>
+                      <div className="soft-company-phone"><div className="soft-company-phone-notch"/><div className="soft-company-phone-hero"/><div className="soft-company-phone-line"/><div className="soft-company-phone-line is-short"/><div className="soft-company-phone-cta"/></div>
+                    </div>
+                  </div>
+                  <span className="soft-company-view-hint">{language === 'id' ? 'JELAJAHI PROYEK' : 'EXPLORE PROJECT'} <ArrowUpRight size={12}/></span>
+                </>}
                 <div className="soft-project-symbol">
                   <Icon size={31} strokeWidth={1.5}/>
                 </div>
