@@ -489,3 +489,74 @@ html[data-theme] .soft-project-card:has(.has-company-brand) .soft-window-row{
     transition:none!important;
   }
 }
+
+
+/* Company Profile v2: layered desktop/mobile showroom, flat Graphite & Titanium. */
+html[data-theme] .soft-project-card:has(.soft-company-stage){height:435px}
+html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-illustration.has-company-brand{
+  height:188px;display:block;perspective:800px;isolation:isolate;overflow:hidden;
+  background:#DCE3E7;
+}
+html[data-theme] .soft-project-illustration.has-company-brand.tone-navy{background:#CBD7DF}
+html[data-theme] .soft-project-illustration.has-company-brand.tone-terracotta{background:#E4E0DC}
+html[data-theme] .soft-project-illustration.has-company-brand.tone-burgundy{background:#DAD9DE}
+html[data-theme] .soft-company-orbit{position:absolute;width:235px;height:235px;border:1px solid #64758036;border-radius:50%;top:-102px;right:-85px;pointer-events:none}
+html[data-theme] .soft-company-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #64758030;border-radius:50%}
+html[data-theme] .soft-company-stage{position:absolute;inset:0;transform-style:preserve-3d}
+html[data-theme] .soft-company-stage .soft-company-brand{
+  position:absolute;left:20px;top:29px;z-index:3;max-width:48%;margin:0;display:grid;gap:7px;
+  transform:translate3d(0,0,30px);transition:transform .65s cubic-bezier(.22,1,.36,1);
+}
+html[data-theme] .soft-company-eyebrow{font:700 8px/1.4 'DM Mono',monospace;letter-spacing:.12em;color:#65717A}
+html[data-theme] .soft-company-stage .soft-company-brand strong{font-size:clamp(29px,3vw,43px);line-height:1.02}
+html[data-theme] .soft-company-stage .soft-company-brand>span:last-child{font-size:10px;max-width:135px}
+html[data-theme] .soft-company-device{
+  position:absolute;left:43%;right:-12px;top:22px;bottom:-25px;z-index:2;
+  transform:rotate(-8deg) translate3d(0,0,0);
+  transform-origin:60% 75%;
+  transition:transform .8s cubic-bezier(.18,.84,.18,1),filter .65s ease;
+  filter:drop-shadow(0 12px 16px #1F293320);
+}
+html[data-theme] .soft-company-browser{position:absolute;inset:6px 0 8px 0;border:1px solid #9CAAB3;background:#F5F6F7;border-radius:12px;overflow:hidden}
+html[data-theme] .soft-company-browser-top{height:26px;background:#E8ECEF;border-bottom:1px solid #CCD4D9;display:flex;align-items:center;gap:9px;padding:0 10px}
+html[data-theme] .soft-company-lights{display:flex;gap:4px}
+html[data-theme] .soft-company-lights i{width:5px;height:5px;border-radius:50%;background:#8A969E}
+html[data-theme] .soft-company-address{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 7px 'DM Mono',monospace;color:#77858F}
+html[data-theme] .soft-company-browser-content{position:relative;padding:14px 15px;background:#F5F6F7;height:calc(100% - 26px)}
+html[data-theme] .soft-company-browser-nav{display:flex;justify-content:flex-end;gap:7px;margin-bottom:20px}
+html[data-theme] .soft-company-browser-nav span{height:3px;width:19px;background:#A9B6BF;border-radius:3px}
+html[data-theme] .soft-company-browser-title{width:65%;height:12px;border-radius:3px;background:#46535D;margin-bottom:10px}
+html[data-theme] .soft-company-browser-line{width:75%;height:5px;background:#C6D0D6;border-radius:3px;margin-bottom:6px}
+html[data-theme] .soft-company-browser-line.is-short{width:47%}
+html[data-theme] .soft-company-browser-cta{width:45px;height:16px;background:#71838F;border-radius:4px;margin-top:11px}
+html[data-theme] .soft-company-browser-tiles{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;left:15px;right:15px;bottom:14px}
+html[data-theme] .soft-company-browser-tiles span{height:27px;background:#D8E0E5;border:1px solid #C4CDD3;border-radius:4px}
+html[data-theme] .soft-company-phone{position:absolute;z-index:4;right:9px;bottom:-1px;width:45px;height:92px;border:3px solid #45515A;border-radius:10px;background:#F5F6F7;padding:9px 5px 4px;transform:rotate(11deg) translate3d(0,0,0);box-shadow:-7px 7px 10px #1F29332A;transition:transform .7s cubic-bezier(.18,.84,.18,1)}
+html[data-theme] .soft-company-phone-notch{position:absolute;top:2px;left:15px;width:11px;height:2px;background:#75838C;border-radius:5px}
+html[data-theme] .soft-company-phone-hero{height:31px;background:#B9C8D1;margin-bottom:7px;border-radius:3px}
+html[data-theme] .soft-company-phone-line{height:3px;background:#9AAAB5;margin-bottom:4px;border-radius:3px}
+html[data-theme] .soft-company-phone-line.is-short{width:65%}
+html[data-theme] .soft-company-phone-cta{width:20px;height:8px;margin-top:6px;border-radius:3px;background:#71838F}
+html[data-theme] .soft-company-view-hint{position:absolute;z-index:4;bottom:11px;left:20px;display:inline-flex;align-items:center;gap:5px;color:#495761;font:700 8px 'DM Mono',monospace;letter-spacing:.09em}
+html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-front-info{padding-top:19px}
+html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-flip-toggle{z-index:7}
+html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-front{transition:border-color .35s ease,box-shadow .45s ease}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html[data-theme] .soft-project-card:has(.soft-company-stage):hover:not(.is-flipped) .soft-company-device{
+    transform:rotate(0deg) translate3d(-15px,-12px,38px) scale(1.13);
+    filter:drop-shadow(0 24px 22px #1F293338);
+  }
+  html[data-theme] .soft-project-card:has(.soft-company-stage):hover:not(.is-flipped) .soft-company-phone{transform:rotate(3deg) translate3d(10px,-14px,0) scale(1.15)}
+  html[data-theme] .soft-project-card:has(.soft-company-stage):hover:not(.is-flipped) .soft-company-brand{transform:translate3d(0,-9px,52px)}
+  html[data-theme] .soft-project-card:has(.soft-company-stage):hover:not(.is-flipped) .soft-project-front{box-shadow:0 18px 32px #212A3024;border-color:#9AAAB4}
+  html[data-theme] .soft-project-card:has(.soft-company-stage):hover:not(.is-flipped) .soft-company-browser-tiles span:nth-child(2){background:#BCC9D2}
+}
+@media(max-width:640px){
+  html[data-theme] .soft-project-card:has(.soft-company-stage){height:430px}
+  html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-illustration.has-company-brand{height:188px}
+  html[data-theme] .soft-company-stage .soft-company-brand strong{font-size:34px}
+  html[data-theme] .soft-company-device{left:40%}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme] .soft-company-device,html[data-theme] .soft-company-phone,html[data-theme] .soft-company-stage .soft-company-brand,html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-front{transition:none!important}
+}
