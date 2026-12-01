@@ -250,3 +250,19 @@ test('company profile cards preserve accessible flip and gain reduced-motion-saf
   assert.match(css,/prefers-reduced-motion:reduce/);
   assert.match(css,/transition:none!important/);
 });
+
+test('company website cards use a layered browser and phone showroom', () => {
+  const ui=read('src/ProjectFlipCard.jsx');
+  const css=read('src/soft-human.css');
+  assert.match(ui,/soft-company-stage/);
+  assert.match(ui,/soft-company-browser/);
+  assert.match(ui,/soft-company-phone/);
+  assert.match(ui,/soft-company-view-hint/);
+  assert.match(ui,/onMouseEnter=\{brand \? undefined : revealOnHover\}/);
+  assert.match(ui,/aria-pressed=\{flipped\}/);
+  assert.match(css,/\.soft-company-device/);
+  assert.match(css,/\.soft-company-phone/);
+  assert.match(css,/\.soft-project-card:has\(\.soft-company-stage\):hover/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
+  assert.match(css,/\.soft-project-window\{display:none\}/);
+});
