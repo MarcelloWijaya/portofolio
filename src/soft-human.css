@@ -451,3 +451,41 @@ html[data-theme] .core-expertise-item p{
   html[data-theme] .core-expertise-item h3{font-size:15px}
   html[data-theme] .core-expertise-item p{font-size:11px}
 }
+
+
+/* Company-profile cards: restrained interactive motion, with no gradients or looping effects. */
+html[data-theme] .soft-project-card:has(.has-company-brand) .soft-project-illustration.has-company-brand{
+  isolation:isolate;
+  transition:background-color .3s ease;
+}
+html[data-theme] .soft-project-card:has(.has-company-brand) .soft-company-brand{
+  transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+html[data-theme] .soft-project-card:has(.has-company-brand) .soft-project-window{
+  transition:transform .65s cubic-bezier(.22,1,.36,1),box-shadow .5s ease,opacity .45s ease;
+  transform:rotate(-8deg) translate3d(0,0,0);
+  transform-origin:bottom right;
+}
+html[data-theme] .soft-project-card:has(.has-company-brand) .soft-window-row{
+  transition:width .45s cubic-bezier(.22,1,.36,1),background-color .3s ease;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html[data-theme] .soft-project-card:has(.has-company-brand):hover:not(.is-flipped) .soft-company-brand{
+    transform:translate3d(0,-5px,0);
+  }
+  html[data-theme] .soft-project-card:has(.has-company-brand):hover:not(.is-flipped) .soft-project-window{
+    transform:rotate(-2deg) translate3d(-9px,-10px,0) scale(1.06);
+    opacity:.92;
+    box-shadow:0 15px 27px #212A3024;
+  }
+  html[data-theme] .soft-project-card:has(.has-company-brand):hover:not(.is-flipped) .soft-window-row.wide{width:80%}
+  html[data-theme] .soft-project-card:has(.has-company-brand):hover:not(.is-flipped) .soft-window-row.short{width:60%}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme] .soft-project-card:has(.has-company-brand) .soft-company-brand,
+  html[data-theme] .soft-project-card:has(.has-company-brand) .soft-project-window,
+  html[data-theme] .soft-project-card:has(.has-company-brand) .soft-window-row,
+  html[data-theme] .soft-project-card:has(.has-company-brand) .soft-project-illustration.has-company-brand{
+    transition:none!important;
+  }
+}

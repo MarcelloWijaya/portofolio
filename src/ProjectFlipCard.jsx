@@ -38,7 +38,7 @@ export function ProjectFlipCard({
   return (
     <article
       className={`soft-project-card ${variant === 'archive' ? 'is-archive' : 'is-engineering'} ${flipped ? 'is-flipped' : ''}`}
-      onMouseEnter={revealOnHover}
+      onMouseEnter={brand ? undefined : revealOnHover}
       onMouseLeave={() => setFlipped(false)}
       onKeyDown={(event) => { if (event.key === 'Escape' && flipped) { setFlipped(false); event.preventDefault(); } }}
     >
