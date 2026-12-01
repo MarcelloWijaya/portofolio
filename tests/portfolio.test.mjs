@@ -239,3 +239,14 @@ test('Fundly and TokoFlow cards have navigable case studies and accurate non-pro
  assert.ok(!detail.includes('https://github.com/MarcelloWijaya/tokoflow-pos'));
  assert.equal(translate('PERSONAL PROJECT · POS IN DEVELOPMENT','id'),'PROYEK PRIBADI · POS DALAM PENGEMBANGAN');
 });
+
+test('company profile cards preserve accessible flip and gain reduced-motion-safe preview hover', () => {
+  const cards=read('src/ProjectFlipCard.jsx');
+  const css=read('src/soft-human.css');
+  assert.match(cards,/onMouseEnter=\{brand \? undefined : revealOnHover\}/);
+  assert.match(cards,/aria-pressed=\{flipped\}/);
+  assert.match(cards,/onClick=\{\(\) => setFlipped\(current => !current\)\}/);
+  assert.match(css,/\.soft-project-card:has\(\.has-company-brand\).*\.soft-project-window/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
+  assert.match(css,/transition:none!important/);
+});
