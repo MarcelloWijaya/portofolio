@@ -560,3 +560,6 @@ html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-front
 @media(prefers-reduced-motion:reduce){
   html[data-theme] .soft-company-device,html[data-theme] .soft-company-phone,html[data-theme] .soft-company-stage .soft-company-brand,html[data-theme] .soft-project-card:has(.soft-company-stage) .soft-project-front{transition:none!important}
 }
+
+/* Hide legacy placeholder once the layered showroom is available. */
+html[data-theme] .soft-project-illustration.has-company-brand:has(.soft-company-stage)>.soft-project-window{display:none}
